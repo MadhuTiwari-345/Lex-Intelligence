@@ -1,6 +1,6 @@
 import { openai } from "./openai";
 
-const MODEL = "gpt-5.4";
+const MODEL = process.env.AI_MODEL || "gemini-2.5-flash";
 
 const JURISDICTION_NAMES: Record<string, string> = {
   india: "India",
@@ -41,7 +41,7 @@ async function chatJson<T>(systemPrompt: string, userPrompt: string): Promise<T>
   });
   const content = response.choices[0]?.message?.content;
   if (!content) {
-    throw new Error("Empty response from model");
+    throw new Error("Empty response from AI model");
   }
   return JSON.parse(content) as T;
 }
@@ -57,7 +57,7 @@ async function chatText(systemPrompt: string, userPrompt: string): Promise<strin
   });
   const content = response.choices[0]?.message?.content;
   if (!content) {
-    throw new Error("Empty response from model");
+    throw new Error("Empty response from AI model");
   }
   return content.trim();
 }
