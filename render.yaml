@@ -5,7 +5,7 @@ services:
     plan: free
     region: singapore
     buildCommand: corepack pnpm@10.8.1 install --frozen-lockfile && corepack pnpm@10.8.1 --filter @workspace/api-server build && corepack pnpm@10.8.1 --filter @workspace/db push
-    startCommand: pnpm --filter @workspace/api-server start
+    startCommand: corepack pnpm@10.8.1 --filter @workspace/api-server start
     healthCheckPath: /api/healthz
     envVars:
       - key: NODE_ENV
