@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Switch, Route, Router as WouterRouter, useLocation, Redirect } from "wouter";
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { ClerkProvider, Show, useClerk } from "@clerk/react";
@@ -9,22 +9,28 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { AppLayout } from "@/components/layout/AppLayout";
-import Landing from "@/pages/landing";
-import { SignInPage, SignUpPage } from "@/pages/auth";
-import Dashboard from "@/pages/dashboard";
-import Matters from "@/pages/matters";
-import MatterDetail from "@/pages/matter-detail";
-import Contracts from "@/pages/contracts";
-import ContractDetail from "@/pages/contract-detail";
-import Documents from "@/pages/documents";
-import DocumentDetail from "@/pages/document-detail";
-import Deadlines from "@/pages/deadlines";
-import Research from "@/pages/research";
-import ResearchDetail from "@/pages/research-detail";
-import Briefs from "@/pages/briefs";
-import BriefDetail from "@/pages/brief-detail";
-import Settings from "@/pages/settings";
-import NotFound from "@/pages/not-found";
+// Route-level code splitting keeps the initial login/workspace shell small.
+const Landing = lazy(() => import("@/pages/landing"));
+const SignInPage = lazy(() =>
+  import("@/pages/auth").then((module) => ({ default: module.SignInPage })),
+);
+const SignUpPage = lazy(() =>
+  import("@/pages/auth").then((module) => ({ default: module.SignUpPage })),
+);
+const Dashboard = lazy(() => import("@/pages/dashboard"));
+const Matters = lazy(() => import("@/pages/matters"));
+const MatterDetail = lazy(() => import("@/pages/matter-detail"));
+const Contracts = lazy(() => import("@/pages/contracts"));
+const ContractDetail = lazy(() => import("@/pages/contract-detail"));
+const Documents = lazy(() => import("@/pages/documents"));
+const DocumentDetail = lazy(() => import("@/pages/document-detail"));
+const Deadlines = lazy(() => import("@/pages/deadlines"));
+const Research = lazy(() => import("@/pages/research"));
+const ResearchDetail = lazy(() => import("@/pages/research-detail"));
+const Briefs = lazy(() => import("@/pages/briefs"));
+const BriefDetail = lazy(() => import("@/pages/brief-detail"));
+const Settings = lazy(() => import("@/pages/settings"));
+const NotFound = lazy(() => import("@/pages/not-found"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -211,12 +217,20 @@ function ClerkProviderWithRoutes() {
       <QueryClientProvider client={queryClient}>
         <ClerkQueryClientCacheInvalidator />
         <TooltipProvider>
-          <Switch>
-            <Route path="/" component={HomeRoute} />
-            <Route path="/sign-in/*?" component={SignInPage} />
-            <Route path="/sign-up/*?" component={SignUpPage} />
-            <Route component={ProtectedApp} />
-          </Switch>
+          <Suspense
+            fallback={
+              <div className="min-h-screen bg-background flex items-center justify-center text-sm text-muted-foreground">
+                Loading LexAI…
+              </div>
+            }
+          >
+            <Switch>
+              <Route path="/" component={HomeRoute} />
+              <Route path="/sign-in/*?" component={SignInPage} />
+              <Route path="/sign-up/*?" component={SignUpPage} />
+              <Route component={ProtectedApp} />
+            </Switch>
+          </Suspense>
           <Toaster />
         </TooltipProvider>
       </QueryClientProvider>
