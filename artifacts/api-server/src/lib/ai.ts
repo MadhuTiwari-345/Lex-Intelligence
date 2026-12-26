@@ -1,6 +1,12 @@
 import { openai } from "./openai";
 
-const MODEL = process.env.AI_MODEL || "gemini-2.5-flash";
+const MODEL =
+  process.env.AI_MODEL ??
+  (process.env.GEMINI_API_KEY ||
+  process.env.AI_API_KEY ||
+  process.env.AI_INTEGRATIONS_OPENAI_API_KEY
+    ? "gemini-2.5-flash"
+    : "gpt-4o-mini");
 
 const JURISDICTION_NAMES: Record<string, string> = {
   india: "India",
