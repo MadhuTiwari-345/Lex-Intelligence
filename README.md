@@ -172,11 +172,11 @@ LexAI is a full-stack legal SaaS application that automates the most time-consum
 | Tailwind CSS | 4.x | Utility-first styling |
 | Framer Motion | 12.x | Animations and transitions |
 | TanStack Query | 5.x | Server state management |
-| Wouter | — | Lightweight client-side routing |
-| React Hook Form | — | Form state and validation |
+| Wouter | -- | Lightweight client-side routing |
+| React Hook Form | -- | Form state and validation |
 | Zod | 3.x | Schema validation |
 | Lucide React | 0.545.x | Icon library |
-| shadcn/ui | — | Accessible component primitives |
+| shadcn/ui | -- | Accessible component primitives |
 
 
 
@@ -519,11 +519,11 @@ Instead of juggling tools, lawyers get a **single intelligent workspace**.
 
 - [ ] **Word / DOCX export** for drafted contracts
 - [ ] **PDF generation** for client briefs
-- [ ] **Team collaboration** — share matters across firm accounts
-- [ ] **Calendar sync** — Google Calendar / Outlook for deadline alerts
-- [ ] **Stripe billing** — live payment integration for plan upgrades
-- [ ] **Fine-tuned models** — jurisdiction-specific AI fine-tuning for IN/UK/US law
-- [ ] **Mobile app** — React Native companion for on-the-go brief review
+- [ ] **Team collaboration** - share matters across firm accounts
+- [ ] **Calendar sync** - Google Calendar / Outlook for deadline alerts
+- [ ] **Stripe billing** - live payment integration for plan upgrades
+- [ ] **Fine-tuned models** - jurisdiction-specific AI fine-tuning for IN/UK/US law
+- [ ] **Mobile app** - React Native companion for on-the-go brief review
 - [ ] **SOC 2 Type II** compliance certification
 
 ---
