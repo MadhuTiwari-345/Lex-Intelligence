@@ -119,11 +119,11 @@ LexAI is a full-stack legal SaaS application that automates the most time-consum
 
 ## ✨ What Makes LexAI Different
 
-- ⚖️ **Legal-first AI** — Not generic LLM output, tuned for real workflows  
-- ⚡ **Draft contracts in seconds** — From plain English to structured legal docs  
-- 🧠 **Clause-level intelligence** — Risk scoring + rewrite suggestions  
-- 🌍 **Multi-jurisdiction ready** — India, UK, US  
-- 🔒 **Secure by design** — User-scoped data, private processing
+- ⚖️ **Legal-first AI** -- Not generic LLM output, tuned for real workflows  
+- ⚡ **Draft contracts in seconds** -- From plain English to structured legal docs  
+- 🧠 **Clause-level intelligence** -- Risk scoring + rewrite suggestions  
+- 🌍 **Multi-jurisdiction ready** -- India, UK, US  
+- 🔒 **Secure by design** -- User-scoped data, private processing
 
 ---
 
@@ -144,12 +144,12 @@ LexAI is a full-stack legal SaaS application that automates the most time-consum
 
 ### <h2 align="center">⚖️ AI Capabilities ⚖️</h2>
 
-- **Contract Drafting Engine** — Generate jurisdiction-compliant contracts from plain English in under 30 seconds
-- **Document Intelligence** — Clause-by-clause risk analysis with HIGH / MEDIUM / LOW severity scoring
-- **Case Law Research** — RAG-powered search across verified legal databases (Indian Kanoon, BAILII, CourtListener)
-- **Client Brief Generator** — Three complexity levels: Basic, Standard, and Detailed
-- **Risk Scoring** — Numeric 0–100 risk score per contract with flagged clauses and suggested rewrites
-- **Multi-jurisdiction mode** — Switch between Indian, UK, and US law instantly
+- **Contract Drafting Engine** -- Generate jurisdiction-compliant contracts from plain English in under 30 seconds
+- **Document Intelligence** -- Clause-by-clause risk analysis with HIGH / MEDIUM / LOW severity scoring
+- **Case Law Research** -- RAG-powered search across verified legal databases (Indian Kanoon, BAILII, CourtListener)
+- **Client Brief Generator** -- Three complexity levels: Basic, Standard, and Detailed
+- **Risk Scoring** -- Numeric 0–100 risk score per contract with flagged clauses and suggested rewrites
+- **Multi-jurisdiction mode** -- Switch between Indian, UK, and US law instantly
 
 ---
 
@@ -186,16 +186,16 @@ LexAI is a full-stack legal SaaS application that automates the most time-consum
 | Node.js / Express | 5.x | HTTP API server |
 | TypeScript | 5.9 | Type safety across the monorepo |
 | Drizzle ORM | 0.45.x | Type-safe database queries |
-| PostgreSQL | — | Primary database |
-| Clerk | — | Authentication and user management |
+| PostgreSQL | -- | Primary database |
+| Clerk | -- | Authentication and user management |
 | Orval | 8.5.3 | Auto-generated API client from OpenAPI |
 
 
 
 ### ⚖️ Fonts
-- **Libre Baskerville** — Display / headings (serif authority)
-- **Mulish** — Body text (clean, readable)
-- **IBM Plex Mono** — Code, clause numbers, legal citations
+- **Libre Baskerville** - Display / headings (serif authority)
+- **Mulish** - Body text (clean, readable)
+- **IBM Plex Mono** - Code, clause numbers, legal citations
 
 ---
 
@@ -542,7 +542,7 @@ Please run `pnpm lint` and `pnpm type-check` before submitting.
 
 ## <h2 align="center">⚖️ License ⚖️</h2>
 
-MIT License — see [LICENSE](./LICENSE) for details.
+MIT License - see [LICENSE](./LICENSE) for details.
 
 ---
 
@@ -555,7 +555,7 @@ It’s a **legal operating system** built for:
 - Accuracy
 - Real-world usage
 
-If you're building in legal tech — this is a serious foundation.
+If you're building in legal tech -- this is a serious foundation.
 
 ---
 
