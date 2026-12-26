@@ -98,7 +98,9 @@ export async function draftContract(args: {
   prompt: string;
 }): Promise<string> {
   const system = `You are an expert ${jurisdictionName(args.jurisdiction)} legal drafter. Produce a complete, professional ${contractTypeName(args.type)} that is clean, well-structured, and ready for attorney review. Use proper section numbering, headings in CAPITALS, and clear defined terms. Do not include any commentary, preamble, or markdown — output ONLY the raw contract text.`;
-  const user = `Draft a ${contractTypeName(args.type)} titled "${args.title}" governed by the laws of ${jurisdictionName(args.jurisdiction)}.${args.counterparty ? ` The counterparty is ${args.counterparty}.` : ""}
+  const user = `Draft a ${contractTypeName(args.type)} titled "${args.title}" governed by the laws of ${jurisdictionName(args.jurisdiction)}.${
+    args.counterparty ? ` The counterparty is ${args.counterparty}.` : ""
+  }
 
 Deal description from the attorney:
 ${args.prompt}
@@ -116,7 +118,7 @@ export async function analyzeContractContent(args: {
   const user = `Contract:
 \`\`\`
 ${args.content.slice(0, 12000)}
-\`\`\`;
+\`\`\``;
   const result = await chatJson<{
     riskScore: number;
     summary: string;
@@ -141,7 +143,7 @@ export async function analyzeDocumentContent(args: {
   const user = `Document:
 \`\`\`
 ${args.content.slice(0, 12000)}
-\`\`\`;
+\`\`\``;
   const result = await chatJson<{
     summary: string;
     riskScore: number;
@@ -170,7 +172,7 @@ export async function generateBrief(args: {
   const user = `Original legal text:
 \`\`\`
 ${args.originalText.slice(0, 12000)}
-\`\`\`;
+\`\`\``;
   return chatJson<{ plainEnglish: string; keyPoints: string[] }>(system, user);
 }
 
@@ -183,10 +185,7 @@ export async function runResearch(args: {
   citations: Citation[];
 }> {
   const system = `You are an expert ${jurisdictionName(args.jurisdiction)} legal researcher. Answer the attorney's question with a careful summary of the applicable law and 3-5 leading precedents. Output ONLY valid JSON matching exactly: {"summary": "<2-4 paragraph plain-English answer>", "riskFlags": ["<short risk or caveat>", ...], "citations": [{"caseName": "<plaintiff v. defendant>", "citation": "<reporter citation>", "court": "<court>", "year": <integer>, "summary": "<1-2 sentence holding>", "relevance": "<how this applies to the question>"}]}. Be honest about uncertainty. Only cite well-known cases you are confident exist; if unsure, omit them.`;
-  const user = `Jurisdiction: ${jurisdictionName(args.jurisdiction)}
-
-Question:
-${args.question}`;
+  const user = `Jurisdiction: ${jurisdictionName(args.jurisdiction)}\n\nQuestion:\n${args.question}`;
   const result = await chatJson<{
     summary: string;
     riskFlags: string[];
